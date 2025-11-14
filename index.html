@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Blog CMS — Green Theme</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            borderRadius: { xl: "1rem" },
+            boxShadow: { card: "0 6px 20px rgba(20,23,28,0.08)" },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      /* -- Color system (single place to tweak ratios) -- */
+      :root {
+        --green-light: #eaf9ec; /* page bg / subtle surfaces */
+        --green-mid: #34c759; /* primary mid (buttons, accents) */
+        --green-dark: #0f8a32; /* primary dark (text, strong accents) */
+        --green-200: #bff3cf; /* intermediate */
+        --green-300: #9deab8;
+        --green-400: #6fe08f;
+      }
+
+      /* Brand gradient */
+      .gradient-brand {
+        background: linear-gradient(
+          135deg,
+          var(--green-mid),
+          var(--green-dark)
+        );
+      }
+
+      /* Page background */
+      body {
+        background: var(--green-light);
+      }
+
+      /* Table header gradient & text */
+      .table-head {
+        background: linear-gradient(90deg, var(--green-200), var(--green-300));
+        color: var(--green-dark);
+      }
+
+      /* Subtle card border using green tint */
+      .card {
+        border: 1px solid rgba(15, 138, 50, 0.06);
+        box-shadow: 0 6px 20px rgba(15, 138, 50, 0.04);
+        background: white;
+      }
+
+      /* Inputs / selects */
+      input,
+      select,
+      textarea {
+        border: 1px solid rgba(15, 138, 50, 0.12);
+      }
+      input:focus,
+      select:focus,
+      textarea:focus {
+        box-shadow: 0 0 0 4px rgba(52, 199, 89, 0.1);
+        outline: none;
+      }
+
+      /* Buttons */
+      .btn-primary {
+        background: linear-gradient(
+          180deg,
+          var(--green-mid),
+          var(--green-dark)
+        );
+        color: white;
+      }
+      .btn-ghost {
+        background: transparent;
+        border: 1px solid rgba(15, 138, 50, 0.08);
+        color: var(--green-dark);
+      }
+      .btn-danger {
+        /* still clearly action-y but green-themed */
+        background: linear-gradient(180deg, var(--green-dark), #0b6f28);
+        color: white;
+      }
+
+      /* Row hover */
+      tr:hover {
+        background: rgba(214, 244, 226, 0.6);
+      }
+
+      /* Status badges (all green family but distinct) */
+      .badge-published {
+        background: rgba(15, 138, 50, 0.09);
+        color: var(--green-dark);
+      }
+      .badge-draft {
+        background: rgba(52, 199, 89, 0.09);
+        color: var(--green-mid);
+      }
+      .badge-scheduled {
+        background: rgba(111, 224, 143, 0.12);
+        color: var(--green-400);
+      }
+
+      /* Modal overlay uses green tint */
+      .modal-backdrop {
+        background: rgba(15, 138, 50, 0.12);
+      }
+
+      /* Tiny responsive tweak */
+      @media (max-width: 768px) {
+        .hide-sm {
+          display: none;
+        }
+      }
+
+      /* Utility small text color override for contrast in green theme */
+      .muted {
+        color: #285234;
+        opacity: 0.8;
+      }
+    </style>
+  </head>
+
+  <body class="font-sans text-slate-800">
+    <div class="min-h-screen flex">
+      <!-- SIDEBAR -->
+      <aside class="w-72 bg-white p-6 hidden md:block card">
+        <a href="#" class="flex items-center gap-3 text-slate-900 mb-8">
+          <div
+            class="w-10 h-10 rounded-xl gradient-brand flex items-center justify-center text-white font-bold"
+          >
+            V
+          </div>
+          <div>
+            <div class="text-lg font-semibold" style="color: var(--green-dark)">
+              User Name
+            </div>
+            <div class="text-sm muted">User Dashboard</div>
+          </div>
+        </a>
+
+        <!-- MENU -->
+        <nav class="space-y-1 text-sm">
+          <a
+            class="flex items-center gap-3 p-2 rounded-lg hover:bg-var(--green-light)"
+            href="#"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="w-5 h-5"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M3 7h18M3 11h18M3 15h18"
+              />
+            </svg>
+            <span style="color: var(--green-dark)">Dashboard</span>
+          </a>
+
+          <a
+            class="flex items-center gap-3 p-2 rounded-lg bg-[var(--green-200)]"
+            href="#"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="w-5 h-5 text-[var(--green-dark)]"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 8c-1.657 0-3 1.567-3 3.5S10.343 15 12 15s3-1.567 3-3.5S13.657 8 12 8z"
+              />
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 3v1m0 16v1M4.22 4.22l.71.71M19.07 19.07l.71.71M1 12h1m20 0h1M4.22 19.78l.71-.71M19.07 4.93l.71-.71"
+              />
+            </svg>
+            <span style="color: var(--green-dark)">Posts</span>
+          </a>
+
+          <a
+            class="flex items-center gap-3 p-2 rounded-lg hover:bg-[var(--green-200)/0.5]"
+            href="#"
+            >Media</a
+          >
+          <a
+            class="flex items-center gap-3 p-2 rounded-lg hover:bg-[var(--green-200)/0.5]"
+            href="#"
+            >Settings</a
+          >
+        </nav>
+
+        <!-- ACCOUNT -->
+        <div
+          class="mt-8 pt-4 border-t"
+          style="border-color: rgba(15, 138, 50, 0.06)"
+        >
+          <div class="mb-2 text-xs muted">Account</div>
+          <div class="flex items-center gap-3">
+            <img
+              src="https://avatars.dicebear.com/api/initials/V.svg"
+              alt="avatar"
+              class="w-8 h-8 rounded-full"
+            />
+            <div>
+              <div class="text-sm font-medium" style="color: var(--green-dark)">
+                Ven Joker
+              </div>
+              <div class="text-xs muted">Admin</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- MAIN -->
+      <main class="flex-1 p-6">
+        <!-- TOPBAR -->
+        <header class="flex items-center justify-between mb-6">
+          <div>
+            <div class="text-xs muted">Dashboard</div>
+            <div
+              class="text-2xl font-semibold"
+              style="color: var(--green-dark)"
+            >
+              Posts — All posts
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <div class="relative">
+              <input
+                id="globalSearch"
+                type="search"
+                placeholder="Search posts..."
+                class="rounded-lg px-3 py-2 w-64"
+                style="border: 1px solid rgba(15, 138, 50, 0.12)"
+              />
+              <button
+                id="searchClear"
+                class="absolute right-1 top-1 text-slate-400 hidden"
+              >
+                ✕
+              </button>
+            </div>
+
+            <button id="newPostBtn" class="px-4 py-2 rounded-lg btn-primary">
+              New Post
+            </button>
+          </div>
+        </header>
+
+        <!-- CONTROLS -->
+        <div class="mb-4 flex items-center justify-between">
+          <nav class="text-xs muted">Dashboard &gt; Posts &gt; All posts</nav>
+
+          <div class="flex items-center gap-3">
+            <select
+              id="statusFilter"
+              class="rounded-lg px-3 py-2 text-sm"
+              style="border: 1px solid rgba(15, 138, 50, 0.12)"
+            >
+              <option value="all">All status</option>
+              <option value="published">Published</option>
+              <option value="draft">Draft</option>
+              <option value="scheduled">Scheduled</option>
+            </select>
+
+            <button
+              id="bulkDelete"
+              class="px-3 py-2 rounded-lg btn-ghost text-[var(--green-dark)] disabled:opacity-40"
+              disabled
+            >
+              Delete selected
+            </button>
+          </div>
+        </div>
+
+        <!-- TABLE CARD -->
+        <section class="rounded-xl p-4 card">
+          <div class="flex items-center justify-between mb-3">
+            <div class="text-sm muted">
+              Showing <span id="visibleCount">0</span> posts
+            </div>
+            <div class="text-sm muted">
+              Sorted by
+              <strong style="color: var(--green-dark)">Last updated</strong>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table
+              class="min-w-full text-sm"
+              style="border-collapse: separate; border-spacing: 0 6px"
+            >
+              <thead class="table-head">
+                <tr>
+                  <th class="p-3 w-12 text-left">
+                    <input id="selectAll" type="checkbox" class="h-4 w-4" />
+                  </th>
+                  <th class="p-3 text-left">Title</th>
+                  <th class="p-3 hide-sm text-left">Author</th>
+                  <th class="p-3 hide-sm text-left">Category</th>
+                  <th class="p-3 text-left">Status</th>
+                  <th class="p-3 text-left">Date</th>
+                  <th class="p-3 w-40 text-left">Actions</th>
+                </tr>
+              </thead>
+
+              <tbody id="postsTable" class="bg-transparent"></tbody>
+            </table>
+          </div>
+
+          <!-- PAGINATION -->
+          <div class="mt-4 flex items-center justify-between">
+            <div class="text-sm muted">
+              1–10 of <span id="totalCount">0</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button
+                id="prevPage"
+                class="px-3 py-1 rounded-md btn-ghost disabled:opacity-40"
+                disabled
+              >
+                Prev
+              </button>
+              <button id="nextPage" class="px-3 py-1 rounded-md btn-ghost">
+                Next
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- DELETE MODAL -->
+        <div
+          id="modal"
+          class="fixed inset-0 flex items-center justify-center modal-backdrop hidden"
+        >
+          <div
+            class="bg-white rounded-xl p-5 w-full max-w-md card"
+            style="border-color: rgba(15, 138, 50, 0.06)"
+          >
+            <h3
+              class="text-lg font-semibold mb-2"
+              style="color: var(--green-dark)"
+            >
+              Confirm delete
+            </h3>
+            <p class="text-sm muted mb-4">
+              Are you sure you want to delete the selected post(s)? This action
+              cannot be undone.
+            </p>
+            <div class="flex justify-end gap-3">
+              <button id="cancelModal" class="px-3 py-2 rounded-md btn-ghost">
+                Cancel
+              </button>
+              <button
+                id="confirmDelete"
+                class="px-3 py-2 rounded-md btn-danger"
+              >
+                Delete
+              </button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      // Sample seed data (would come from server/DB in a real app)
+      const samplePosts = Array.from({ length: 38 }).map((_, i) => ({
+        id: i + 1,
+        title:
+          [
+            "How to learn React",
+            "Top 10 AI Tools",
+            "Design Systems",
+            "Deploying Next.js",
+            "CSS Tips",
+          ][i % 5] +
+          " — example " +
+          (i + 1),
+        author: ["Ven Joker", "Asha", "Ravi", "Priya"][i % 4],
+        category: ["Web Dev", "AI", "Design", "Ops"][i % 4],
+        status: ["published", "draft", "scheduled"][i % 3],
+        date: new Date(Date.now() - i * 86400000).toISOString().slice(0, 10),
+      }));
+
+      // State
+      let state = {
+        posts: samplePosts,
+        page: 1,
+        perPage: 10,
+        filterStatus: "all",
+        query: "",
+        selected: new Set(),
+      };
+
+      // DOM refs
+      const postsTable = document.getElementById("postsTable");
+      const totalCount = document.getElementById("totalCount");
+      const visibleCount = document.getElementById("visibleCount");
+      const selectAll = document.getElementById("selectAll");
+      const bulkDelete = document.getElementById("bulkDelete");
+      const statusFilter = document.getElementById("statusFilter");
+      const globalSearch = document.getElementById("globalSearch");
+      const searchClear = document.getElementById("searchClear");
+      const prevPage = document.getElementById("prevPage");
+      const nextPage = document.getElementById("nextPage");
+      const modal = document.getElementById("modal");
+      const cancelModal = document.getElementById("cancelModal");
+      const confirmDelete = document.getElementById("confirmDelete");
+
+      // Utility render
+      function applyFilters() {
+        let list = state.posts.slice();
+        if (state.filterStatus !== "all")
+          list = list.filter((p) => p.status === state.filterStatus);
+        if (state.query)
+          list = list.filter((p) =>
+            (p.title + p.author + p.category)
+              .toLowerCase()
+              .includes(state.query.toLowerCase())
+          );
+        return list;
+      }
+
+      function renderTable() {
+        const filtered = applyFilters();
+        const total = filtered.length;
+        totalCount.textContent = state.posts.length;
+        visibleCount.textContent = total;
+
+        const start = (state.page - 1) * state.perPage;
+        const pageItems = filtered.slice(start, start + state.perPage);
+
+        postsTable.innerHTML = pageItems
+          .map((p) => {
+            const badgeClass =
+              p.status === "published"
+                ? "badge-published"
+                : p.status === "draft"
+                ? "badge-draft"
+                : "badge-scheduled";
+            return `
+        <tr data-id="${p.id}" class="hover:shadow-sm">
+          <td class="p-3 align-top"><input class="rowCheck h-4 w-4" type="checkbox" data-id="${
+            p.id
+          }" ${state.selected.has(p.id) ? "checked" : ""}></td>
+          <td class="p-3 align-top">
+            <div class="font-medium" style="color:var(--green-dark)">${escapeHtml(
+              p.title
+            )}</div>
+            <div class="text-xs muted">ID: ${p.id}</div>
+          </td>
+          <td class="p-3 hide-sm align-top muted">${escapeHtml(p.author)}</td>
+          <td class="p-3 hide-sm align-top muted">${escapeHtml(p.category)}</td>
+          <td class="p-3 align-top"><span class="text-xs px-2 py-1 rounded-full ${badgeClass}">${
+              p.status
+            }</span></td>
+          <td class="p-3 align-top muted">${p.date}</td>
+          <td class="p-3 align-top">
+            <div class="flex gap-2">
+              <button class="editBtn px-3 py-1 text-sm rounded-md btn-ghost">Edit</button>
+              <button class="deleteBtn px-3 py-1 text-sm rounded-md btn-danger" data-id="${
+                p.id
+              }">Delete</button>
+            </div>
+          </td>
+        </tr>
+      `;
+          })
+          .join("");
+
+        // update pagination buttons
+        prevPage.disabled = state.page === 1;
+        nextPage.disabled = start + state.perPage >= total;
+
+        // update selectAll
+        const pageIds = pageItems.map((p) => p.id);
+        selectAll.checked =
+          pageIds.every((id) => state.selected.has(id)) && pageIds.length > 0;
+
+        // toggle bulk button
+        bulkDelete.disabled = state.selected.size === 0;
+
+        // attach row handlers
+        document.querySelectorAll(".rowCheck").forEach((cb) =>
+          cb.addEventListener("change", (e) => {
+            const id = Number(cb.dataset.id);
+            if (cb.checked) state.selected.add(id);
+            else state.selected.delete(id);
+            bulkDelete.disabled = state.selected.size === 0;
+            selectAll.checked = areAllVisibleSelected();
+          })
+        );
+
+        document.querySelectorAll(".deleteBtn").forEach((btn) =>
+          btn.addEventListener("click", (e) => {
+            const id = Number(btn.dataset.id);
+            state.deleteTarget = [id];
+            openModal();
+          })
+        );
+
+        document.querySelectorAll(".editBtn").forEach((btn) =>
+          btn.addEventListener("click", () => {
+            alert(
+              "Open editor for this post — implement routing or inline editor as needed."
+            );
+          })
+        );
+      }
+
+      function areAllVisibleSelected() {
+        const filtered = applyFilters();
+        const start = (state.page - 1) * state.perPage;
+        const pageItems = filtered.slice(start, start + state.perPage);
+        return (
+          pageItems.length > 0 &&
+          pageItems.every((p) => state.selected.has(p.id))
+        );
+      }
+
+      // actions
+      selectAll.addEventListener("change", () => {
+        const filtered = applyFilters();
+        const start = (state.page - 1) * state.perPage;
+        const pageItems = filtered.slice(start, start + state.perPage);
+        pageItems.forEach((p) => {
+          if (selectAll.checked) state.selected.add(p.id);
+          else state.selected.delete(p.id);
+        });
+        renderTable();
+      });
+
+      statusFilter.addEventListener("change", () => {
+        state.filterStatus = statusFilter.value;
+        state.page = 1;
+        state.selected.clear();
+        renderTable();
+      });
+
+      globalSearch.addEventListener("input", (e) => {
+        state.query = e.target.value.trim();
+        searchClear.classList.toggle("hidden", !state.query);
+        state.page = 1;
+        renderTable();
+      });
+
+      searchClear.addEventListener("click", () => {
+        globalSearch.value = "";
+        globalSearch.dispatchEvent(new Event("input"));
+      });
+
+      prevPage.addEventListener("click", () => {
+        if (state.page > 1) {
+          state.page--;
+          renderTable();
+        }
+      });
+      nextPage.addEventListener("click", () => {
+        state.page++;
+        renderTable();
+      });
+
+      bulkDelete.addEventListener("click", () => {
+        if (state.selected.size === 0) return;
+        state.deleteTarget = Array.from(state.selected);
+        openModal();
+      });
+
+      function openModal() {
+        modal.classList.remove("hidden");
+      }
+      function closeModal() {
+        modal.classList.add("hidden");
+      }
+      cancelModal.addEventListener("click", closeModal);
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeModal();
+      });
+
+      confirmDelete.addEventListener("click", () => {
+        const targets = state.deleteTarget || [];
+        state.posts = state.posts.filter((p) => !targets.includes(p.id));
+        // also clear any selections removed
+        targets.forEach((id) => state.selected.delete(id));
+        state.deleteTarget = null;
+        closeModal();
+        // ensure page in range
+        const filtered = applyFilters();
+        const maxPage = Math.max(1, Math.ceil(filtered.length / state.perPage));
+        if (state.page > maxPage) state.page = maxPage;
+        renderTable();
+      });
+
+      // helpers
+      function escapeHtml(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;",
+          }[c];
+        });
+      }
+
+      // initial render
+      renderTable();
+
+      // New post button demo
+      document.getElementById("newPostBtn").addEventListener("click", () => {
+        alert(
+          'Open "Create Post" screen (route or modal). Use form to submit to backend.'
+        );
+      });
+    </script>
+  </body>
+</html>
